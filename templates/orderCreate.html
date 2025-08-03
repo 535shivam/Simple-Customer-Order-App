@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order create</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      h1 {
+        text-align: center;
+        padding: 20px;
+        font-size: 55px;
+      }
+      body {
+        background-color: bisque;
+        font-family: "Times New Roman", Times, serif;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Add New Item</h1>
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <form action="" method="POST">
+                {% csrf_token %}
+                <div>
+                  <label for="">Product Name</label>
+                  {{form.name}}
+                </div>
+                <br />
+
+                <div>
+                  <label for="">Product Quantity</label>
+                  {{form.quantity}}
+                </div>
+                <br />
+
+                <div>
+                  <label for="">Product Order Date</label>
+                  {{form.orderDate}}
+                </div>
+                <br />
+
+                <div>
+                  <label for="">Product Price</label>
+                  {{form.price}}
+                </div>
+                <br />
+
+                <div>
+                  <label for="">Product Total Quantity Price</label>
+                  {{form.total}}
+                </div>
+                <br />
+
+                <div class="d-flex justify-content-center gap-2 mt-3">
+                  <input
+                    type="submit"
+                    class="btn btn-success btn-lg"
+                    value="{% if orders %}Update{% else %}Add{% endif %}"
+                  />
+                  <a
+                    href="{% url 'orderlist' customer_id=customer.id %}"
+                    class="btn btn-dark btn-lg"
+                    >Back</a
+                  >
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
